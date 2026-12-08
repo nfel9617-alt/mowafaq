@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>إنشاء حساب | موفق</title>
+<meta name="description" content="أنشئ حسابك مجاناً في منصة موفق، منصة طلبة الجزائر للتفوق في البكالوريا، وتصفّح دورات نخبة الأساتذة.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="إنشاء حساب | موفق"><meta property="og:description" content="أنشئ حسابك مجاناً في منصة موفق، منصة طلبة الجزائر للتفوق في البكالوريا، وتصفّح دورات نخبة الأساتذة."><meta property="og:image" content="icon-512.png"><meta property="og:locale" content="ar_DZ">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<script src="site.js"></script></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="logo" viewBox="0 0 96 96"><rect x="4" y="4" width="88" height="88" rx="24" fill="#c8102e"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><circle cx="54" cy="36" r="17" stroke-width="8"/><path d="M54 53V64Q54 76 43 76H35" stroke-width="8"/><path d="M46 36L52 42L62 29" stroke-width="4.6"/></g></symbol></defs></svg>
+<header class="ph"><a class="logo" href="index.html"><svg width="44" height="44" viewBox="0 0 96 96"><use href="#logo"/></svg>موفق</a><span id="hdr"></span></header>
+<main class="pp"><div class="box"><h1>إنشاء حساب</h1><p class="sub">مجاني وفي أقل من دقيقة.</p>
+<form id="f" novalidate><div class="row2"><div><label for="a1">الاسم</label><input id="a1" autocomplete="given-name" maxlength="30"></div><div><label for="a2">اللقب</label><input id="a2" autocomplete="family-name" maxlength="30"></div></div>
+<div class="row2"><div><label for="a3">العمر</label><input id="a3" type="number" min="10" max="60" inputmode="numeric"></div><div><label for="a4">الشعبة</label><select id="a4"><option>علوم تجريبية</option><option>تقني رياضي</option><option>رياضيات</option><option>آداب وفلسفة</option><option>لغات أجنبية</option><option>تسيير واقتصاد</option></select></div></div>
+<label for="e">البريد الإلكتروني</label><input id="e" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
+<label for="p">كلمة السر (8 أحرف فأكثر)</label><div class="pw"><input id="p" type="password" autocomplete="new-password" dir="ltr"><button type="button" id="pt">إظهار</button></div>
+<div class="err" id="er" role="alert"></div><button class="btn lg full" id="go" type="submit">إنشاء الحساب</button></form>
+<p class="alt">لديك حساب؟ <a href="login.html">تسجيل الدخول</a></p></div></main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxk6uxLx0esv4d6tf4E3Ro8lSgdR0pABjBzufx7X3xGD3ahdVrwXWsAbNRPzNFwEQwn/exec";
+const $=s=>document.querySelector(s);
+async function api(a,d){try{const r=await fetch(API,{method:"POST",body:JSON.stringify(Object.assign({a},d))});return await r.json()}catch(e){return{err:"تعذّر الاتصال بالخادم، تأكد من الإنترنت"}}}
+const DEV=/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?"mobile":"desktop";
+function done(r,isNew){localStorage.setItem("nw_t",r.tok);try{sessionStorage.setItem("nw_go",r.me.role==="teacher"?"tspace":"");if(isNew)sessionStorage.setItem("nw_new","1")}catch(e){}location.href="index.html"}
+function pwToggle(){const b=$("#pt"),i=$("#p");b.onclick=()=>{const s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"إخفاء":"إظهار"}}
+
+pwToggle();
+$("#hdr").innerHTML='<a class="btn w" href="login.html">تسجيل الدخول</a>';
+$("#f").onsubmit=async e=>{e.preventDefault();const b=$("#go"),er=$("#er");er.textContent="";
+ const d={first:$("#a1").value.trim(),last:$("#a2").value.trim(),age:$("#a3").value,track:$("#a4").value,email:$("#e").value.trim(),pass:$("#p").value,dev:DEV,avatar:"a|#c8102e"};
+ if(!d.first||!d.last)return er.textContent="أدخل الاسم واللقب";if(!(+d.age>=10&&+d.age<=60))return er.textContent="أدخل عمراً صحيحاً";
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return er.textContent="البريد الإلكتروني غير صحيح";if(d.pass.length<8)return er.textContent="كلمة السر 8 أحرف على الأقل";
+ b.disabled=true;b.textContent="جارٍ الإنشاء…";const r=await api("register",d);
+ if(r.err){er.textContent=r.err==="rate"?"محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة":r.err;b.disabled=false;b.textContent="إنشاء الحساب";return}done(r,true)};
+</script>
+<div id="sitefooter"></div></body></html>
