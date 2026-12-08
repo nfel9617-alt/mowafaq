@@ -3,8 +3,8 @@ window.SITE={
  name:"موفق",
  phone:"0549458915",
  tg:"https://t.me/mowafaq_bac27",
- ig:"",   // مثال: https://www.instagram.com/اسم_الحساب
- tt:"",   // مثال: https://www.tiktok.com/@اسم_الحساب
+ ig:"https://www.instagram.com/mowa.faq25?dmpr=bjFqNHBydzUyZXJj",   // مثال: https://www.instagram.com/اسم_الحساب
+ tt:"https://www.tiktok.com/@mowa.faq?_r=1&_t=ZS-9C3IwPnHs9d",   // مثال: https://www.tiktok.com/@اسم_الحساب
  url:"https://mowafaq.vercel.app/"  // رابط منصتك (يُستعمل في خريطة الموقع لقوقل)
 };
 (function(){
